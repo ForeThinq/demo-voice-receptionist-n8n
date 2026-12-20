@@ -2,7 +2,7 @@
 
 > A small home-services company drowning in phone calls now has someone who always picks up — an AI receptionist that books visits, takes messages, and tells the owner what happened.
 
-![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg)
+![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg) ![Gemini](assets/badges/gemini.svg)
 
 **Status (2026-11-28): built and tested. Voice receptionist demo.**
 
@@ -34,17 +34,17 @@ flowchart TD
     C --> D[Read Bookings + Read Log]
     D --> E[Dedupe & Route Event]
     E --> F{Switch by route}
-    F -->|availability| G[Build Availability Reply\ncomputed in code, no AI]
-    F -->|book / message / log| H[Build AI Summary Prompt\ntranscript in markers]
+    F -->|availability| G[Build Availability Reply<br/>computed in code, no AI]
+    F -->|book / message / log| H[Build AI Summary Prompt<br/>transcript in markers]
     H --> I[Gemini drafts reply + summary]
-    I --> J[Validate AI Summary\nfield by field]
+    I --> J[Validate AI Summary<br/>field by field]
     J -->|ok + booking| K[Append Booking]
     J -->|ok| L[Log row + owner email]
-    J -->|bad draft / AI failure| M[Needs Review log\n+ take-a-message fallback]
+    J -->|bad draft / AI failure| M[Needs Review log<br/>+ take-a-message fallback]
     F -->|conflict / duplicate / invalid| M
     G --> N[Log row]
     K --> L
-    L --> O[Respond to Webhook\nthe words to speak]
+    L --> O[Respond to Webhook<br/>the words to speak]
     M --> O
     N --> O
 ```
