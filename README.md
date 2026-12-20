@@ -4,7 +4,7 @@
 
 ![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg)
 
-**Status (2026-11-28): built, tested, and published with Akshay's yes. First project of the Voice receptionist Type.**
+**Status (2026-11-28): built and tested. Voice receptionist demo.**
 
 ## What this is
 
@@ -109,7 +109,7 @@ Full steps: SETUP.md. In short:
 - **2026-11-17, model gemini-3.5-flash-lite** (GA 2026-07-21; current Flash-Lite per Google's model docs, checked 2026-11-17: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite — the named replacement for gemini-3.1-flash-lite, which shuts down 2027-05-07).
 - **Tested live:** the real Gemini HTTP node with the placeholder key (400 from Google, caught by the validator), a live HTTP 500 and a live connection-refused call through the same node; unit tests on the real logic (82/82).
 - **Tested with stubbed nodes:** the Gemini call (scripted replies per event, scripted errors and bad replies), the Google Sheets read/append nodes, and the Gmail send nodes (Code passthrough stubs; one Gmail stub throws to verify the loud-stop path).
-- **Still needs a live test:** a real Vapi account and assistant, a real phone number and test call, a real Google Sheet, real Gmail sends, a real Gemini key drafting a summary (the stubbed replies prove routing and validation, not the live model's wording), Akshay's local n8n import and run.
+- **Still needs a live test:** a real Vapi account and assistant, a real phone number and test call, a real Google Sheet, real Gmail sends, a real Gemini key drafting a summary (the stubbed replies prove routing and validation, not the live model's wording), a local n8n import and run.
 
 ## Failure handling
 
@@ -128,15 +128,12 @@ Full steps: SETUP.md. In short:
 | `call-script.md` | The call script, the disclosure line, and the assistant prompt |
 | `SETUP.md` | Setup guide, first test call, troubleshooting |
 | `COST.md` | Cost note: per-minute price at a stated call volume |
-| `PLAN.md` | The plan: problem, Buyer cases, scope, design |
 | `TEST-RESULTS.md` | Test results, including the in-n8n stub run |
-| `build_workflows.py` | Generates the workflow JSONs and the Vapi config from one source |
 | `test_logic.js` | Unit tests mirroring the workflow logic (82/82) |
 | `run_stub.py` | In-n8n stub-run driver |
 | `sample-calls.json` | Sample call events (fake test data) |
 | `sample-bookings.json` | Existing bookings the stub runs seed |
 | `sample-log.json` | Existing log rows the stub runs seed |
-| `stub-runs-2026-11-17.log` | Raw log of the in-n8n stub run |
 
 ## Known limits
 
